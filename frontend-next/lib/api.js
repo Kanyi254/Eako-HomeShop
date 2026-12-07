@@ -77,4 +77,8 @@ export const getProject = (slug) =>
 
 export const getServices = () => request('/v1/services')
 
+export const getHero = () => request('/v1/homepage/hero')
+
+export const getPromotions = () => request('/v1/promotions')
+
 export const getSettings = () => request('/v1/settings')

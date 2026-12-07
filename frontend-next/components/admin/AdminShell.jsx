@@ -9,6 +9,7 @@ import {
   FolderTree,
   Images,
   Sparkles,
+  Tag,
   Settings,
   LogOut,
   ExternalLink,
@@ -24,6 +25,7 @@ const NAV = [
   { href: '/admin/categories', label: 'Categories', icon: FolderTree },
   { href: '/admin/projects', label: 'Projects', icon: Images },
   { href: '/admin/services', label: 'Services', icon: Sparkles },
+  { href: '/admin/promotions', label: 'Promotions', icon: Tag },
   { href: '/admin/hero', label: 'Homepage Hero', icon: Images },
   { href: '/admin/settings', label: 'Settings', icon: Settings }
 ]
@@ -73,7 +75,9 @@ export default function AdminShell({ children }) {
       >
         <div className="flex h-16 items-center justify-between px-5">
           <Link href="/admin" className="flex items-center gap-2">
-            <img src="/eako.png" alt="Eako" className="h-8 w-auto" />
+            <span className="inline-flex rounded-lg bg-white px-2 py-1">
+              <img src="/eako-trimmed.png" alt="Eako" width={214} height={135} className="h-8 w-auto" />
+            </span>
             <span className="font-heading text-lg text-white">Admin</span>
           </Link>
           <button type="button" className="lg:hidden" onClick={() => setNavOpen(false)} aria-label="Close menu">

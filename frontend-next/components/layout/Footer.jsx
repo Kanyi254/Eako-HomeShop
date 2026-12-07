@@ -9,8 +9,14 @@ export default function Footer() {
       <div className="container-custom grid grid-cols-1 gap-10 py-14 md:grid-cols-4">
         {/* Brand */}
         <div>
-          <div className="mb-4 inline-flex rounded-xl bg-white p-2">
-            <img src="/eako.png" alt={`${BRAND.name} logo`} className="h-10 w-auto" />
+          <div className="mb-4 inline-flex rounded-xl bg-white px-3 py-2">
+            <img
+              src="/eako-trimmed.png"
+              alt={`${BRAND.name} logo`}
+              width={214}
+              height={135}
+              className="h-12 w-auto"
+            />
           </div>
           <p className="text-sm leading-relaxed text-sage/80">{BRAND.longDescription}</p>
         </div>

@@ -47,8 +47,18 @@ export default function Header() {
       }`}
     >
       <div className="container-custom flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" aria-label={`${BRAND.name} home`}>
-          <img src="/eako.png" alt={`${BRAND.name} logo`} className="h-11 w-auto" />
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"
+          aria-label={`${BRAND.name} home`}
+        >
+          <img
+            src="/eako-trimmed.png"
+            alt={`${BRAND.name} logo`}
+            width={214}
+            height={135}
+            className="h-12 w-auto sm:h-14"
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">

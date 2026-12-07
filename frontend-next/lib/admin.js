@@ -170,6 +170,16 @@ export const adminApi = {
   createHero: (body) => adminRequest('/homepage/hero', { method: 'POST', body }),
   updateHero: (id, body) => adminRequest(`/homepage/hero/${id}`, { method: 'PUT', body }),
   deleteHero: (id) => adminRequest(`/homepage/hero/${id}`, { method: 'DELETE' }),
+  uploadHeroImage: (file) =>
+    adminRequest('/homepage/hero/upload', { method: 'POST', formData: buildFormData(file) }),
+
+  // Promotions
+  getPromotions: () => adminRequest('/promotions'),
+  createPromotion: (body) => adminRequest('/promotions', { method: 'POST', body }),
+  updatePromotion: (id, body) => adminRequest(`/promotions/${id}`, { method: 'PUT', body }),
+  deletePromotion: (id) => adminRequest(`/promotions/${id}`, { method: 'DELETE' }),
+  uploadPromotionImage: (file) =>
+    adminRequest('/promotions/upload', { method: 'POST', formData: buildFormData(file) }),
 
   // Settings
   getSettings: () => adminRequest('/settings'),

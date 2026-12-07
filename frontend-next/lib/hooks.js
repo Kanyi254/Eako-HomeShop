@@ -33,7 +33,10 @@ export const useCategories = (options = {}) =>
   useQuery({
     queryKey: ['categories'],
     queryFn: () => api.getCategories({ include_children: true }),
-    staleTime: 10 * 60 * 1000,
+    // Categories are edited from the admin; keep them fresh so image / name
+    // changes show on the very next visit instead of waiting for a stale window.
+    staleTime: 0,
+    refetchOnMount: 'always',
     ...options
   })
 
@@ -57,4 +60,20 @@ export const useProject = (slug) =>
     queryKey: ['project', slug],
     queryFn: () => api.getProject(slug),
     enabled: Boolean(slug)
+  })
+
+export const useHero = () =>
+  useQuery({
+    queryKey: ['homepage', 'hero'],
+    queryFn: () => api.getHero(),
+    staleTime: 0,
+    refetchOnMount: 'always'
+  })
+
+export const usePromotions = () =>
+  useQuery({
+    queryKey: ['promotions'],
+    queryFn: () => api.getPromotions(),
+    staleTime: 0,
+    refetchOnMount: 'always'
   })

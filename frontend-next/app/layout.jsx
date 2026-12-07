@@ -4,19 +4,22 @@ import AppShell from '@/components/layout/AppShell'
 import { BRAND } from '@/lib/constants'
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://eakohomes.co.ke'),
   title: {
     default: `${BRAND.name} — ${BRAND.tagline}`,
     template: `%s | ${BRAND.name}`
   },
   description: BRAND.longDescription,
   icons: {
-    icon: '/eako.png',
-    apple: '/eako.png'
+    icon: [{ url: '/eako-icon.png', type: 'image/png', sizes: '512x512' }],
+    apple: [{ url: '/eako-icon.png', sizes: '512x512' }],
+    shortcut: '/eako-icon.png'
   },
   openGraph: {
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.shortDescription,
-    type: 'website'
+    type: 'website',
+    images: [{ url: '/eako-trimmed.png', width: 428, height: 269, alt: `${BRAND.name} logo` }]
   }
 }
 

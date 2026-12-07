@@ -39,7 +39,15 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-brand-dark px-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <img src="/eako.png" alt={BRAND.name} className="mx-auto h-14 w-auto" />
+          <div className="inline-flex rounded-2xl bg-white px-4 py-2.5">
+            <img
+              src="/eako-trimmed.png"
+              alt={BRAND.name}
+              width={214}
+              height={135}
+              className="h-14 w-auto"
+            />
+          </div>
           <h1 className="mt-4 font-heading text-2xl text-white">Admin Panel</h1>
           <p className="mt-1 text-sm text-sage/70">Sign in to manage the {BRAND.name} storefront</p>
         </div>

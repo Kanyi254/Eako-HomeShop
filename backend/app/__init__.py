@@ -69,7 +69,7 @@ def create_app(config_name=None):
     upload_folder = os.path.abspath(app.config['UPLOAD_FOLDER'])
     app.config['UPLOAD_FOLDER'] = upload_folder
     os.makedirs(upload_folder, exist_ok=True)
-    for subdir in ['products', 'projects', 'services', 'categories', 'banners', 'temp']:
+    for subdir in ['products', 'projects', 'services', 'categories', 'banners', 'promotions', 'temp']:
         os.makedirs(os.path.join(upload_folder, subdir), exist_ok=True)
 
     # Serve uploaded files

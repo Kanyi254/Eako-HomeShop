@@ -33,13 +33,6 @@ export const COLLECTIONS = [
       'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80&fm=webp'
   },
   {
-    name: 'Hotel Furniture',
-    slug: 'hotel',
-    blurb: 'Suites, lobbies and rooms built for hospitality.',
-    image:
-      'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=80&fm=webp'
-  },
-  {
     name: 'Restaurant Furniture',
     slug: 'restaurant',
     blurb: 'Dining chairs, tables and bar fit-outs.',
@@ -62,14 +55,16 @@ export const COLLECTIONS = [
   }
 ]
 
+// Look up a curated collection image by slug (undefined when not found).
+const collectionImage = (slug) => COLLECTIONS.find((c) => c.slug === slug)?.image
+
 // Fallback imagery for category cards / sub-categories when the API has no
 // uploaded image yet. Keyed by category slug. All delivered as WebP.
 export const CATEGORY_IMAGE_FALLBACKS = {
-  home: COLLECTIONS[0].image,
-  hotel: COLLECTIONS[1].image,
-  restaurant: COLLECTIONS[2].image,
-  office: COLLECTIONS[3].image,
-  outdoor: COLLECTIONS[4].image,
+  home: collectionImage('home'),
+  restaurant: collectionImage('restaurant'),
+  office: collectionImage('office'),
+  outdoor: collectionImage('outdoor'),
   sofas:
     'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80&fm=webp',
   bedroom:

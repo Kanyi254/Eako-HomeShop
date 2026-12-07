@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { ArrowRight, Award, Ruler, Truck, HeartHandshake } from 'lucide-react'
 import Hero from '@/components/home/Hero'
+import Promotions from '@/components/home/Promotions'
+import Testimonials from '@/components/home/Testimonials'
 import SectionHeading from '@/components/ui/SectionHeading'
 import CollectionGrid from '@/components/ui/CollectionGrid'
 import ProductGrid from '@/components/product/ProductGrid'
@@ -44,6 +46,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Promotions */}
+      <Promotions />
+
       {/* Featured products */}
       {featuredProducts.length > 0 && (
         <section className="bg-white py-16 md:py-24">
@@ -76,6 +81,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials />
 
       {/* Projects preview */}
       {projects.length > 0 && (

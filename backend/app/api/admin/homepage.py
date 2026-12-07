@@ -2,8 +2,42 @@ from flask import request, jsonify
 from flask_jwt_extended import jwt_required
 from app.api.admin import admin_bp
 from app.models.banner import Banner
+from app.utils.image_processor import process_uploaded_image
 from app import db
 from datetime import datetime
+
+@admin_bp.route('/homepage/hero/upload', methods=['POST'])
+@jwt_required()
+def admin_upload_hero_image():
+    """Upload a hero/banner image directly and return its URL.
+
+    Works for both new and existing slides: upload first, then include the
+    returned ``image_url`` in the create/update payload.
+    """
+    if 'image' not in request.files:
+        return jsonify({
+            'success': False,
+            'error': {
+                'code': 'NO_IMAGE',
+                'message': 'No image file provided'
+            }
+        }), 400
+
+    try:
+        result = process_uploaded_image(request.files['image'], 'banners', 'shared')
+    except ValueError as e:
+        return jsonify({
+            'success': False,
+            'error': {
+                'code': 'INVALID_IMAGE',
+                'message': str(e)
+            }
+        }), 400
+
+    return jsonify({
+        'success': True,
+        'data': {'image_url': result['url']}
+    })
 
 @admin_bp.route('/homepage/hero', methods=['GET'])
 @jwt_required()

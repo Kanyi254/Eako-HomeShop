@@ -29,6 +29,11 @@ except ImportError:
     pass
 
 try:
+    from app.api.v1 import promotions
+except ImportError:
+    pass
+
+try:
     from app.api.v1 import analytics
 except ImportError:
     pass

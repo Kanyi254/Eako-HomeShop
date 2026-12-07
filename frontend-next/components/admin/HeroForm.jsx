@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Upload, Loader2 } from 'lucide-react'
 import { adminApi } from '@/lib/admin'
 import { resolveMediaUrl } from '@/lib/api'
 import { Modal, Button, Field, Input, Checkbox, Banner } from './ui'
@@ -23,6 +24,8 @@ export default function HeroForm({ open, initial, onClose, onSaved }) {
   const [form, setForm] = useState(EMPTY)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const fileRef = useRef(null)
   const isEdit = Boolean(initial?.id)
 
   useEffect(() => {
@@ -37,6 +40,22 @@ export default function HeroForm({ open, initial, onClose, onSaved }) {
   }, [open, initial])
 
   const set = (key, value) => setForm((prev) => ({ ...prev, [key]: value }))
+
+  const handleUpload = async (event) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    setUploading(true)
+    setError('')
+    try {
+      const res = await adminApi.uploadHeroImage(file)
+      set('image_url', res?.data?.image_url || '')
+    } catch (err) {
+      setError(err?.message || 'Upload failed.')
+    } finally {
+      setUploading(false)
+    }
+  }
 
   const submit = async (event) => {
     event.preventDefault()
@@ -89,15 +108,44 @@ export default function HeroForm({ open, initial, onClose, onSaved }) {
           <Input value={form.subtitle || ''} onChange={(e) => set('subtitle', e.target.value)} />
         </Field>
 
-        <Field label="Image URL" required hint="Path or full URL to the hero image (e.g. /uploads/banners/hero.jpg).">
-          <Input value={form.image_url} onChange={(e) => set('image_url', e.target.value)} />
-        </Field>
-
-        {form.image_url && (
-          <div className="h-28 w-full overflow-hidden rounded-xl border border-line bg-sage">
-            <img src={resolveMediaUrl(form.image_url)} alt="" className="h-full w-full object-cover" />
+        <Field
+          label="Hero image"
+          required
+          hint="Upload an image directly, or paste a path/full URL (e.g. /uploads/banners/hero.jpg)."
+        >
+          <div className="flex items-start gap-3">
+            <div className="h-24 w-40 shrink-0 overflow-hidden rounded-xl border border-line bg-sage">
+              {form.image_url ? (
+                <img
+                  src={resolveMediaUrl(form.image_url)}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-xs text-muted">
+                  No image
+                </div>
+              )}
+            </div>
+            <div className="flex flex-1 flex-col gap-2">
+              <Button
+                variant="secondary"
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                disabled={uploading}
+              >
+                {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
+                {form.image_url ? 'Replace image' : 'Upload image'}
+              </Button>
+              <Input
+                value={form.image_url}
+                onChange={(e) => set('image_url', e.target.value)}
+                placeholder="/uploads/banners/hero.webp"
+              />
+              <input ref={fileRef} type="file" accept="image/*" hidden onChange={handleUpload} />
+            </div>
           </div>
-        )}
+        </Field>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="CTA text">

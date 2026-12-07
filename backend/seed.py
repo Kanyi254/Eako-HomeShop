@@ -26,7 +26,6 @@ def seed_database():
         # Create root categories
         root_categories = [
             {'name': 'Home Furniture', 'slug': 'home'},
-            {'name': 'Hotel Furniture', 'slug': 'hotel'},
             {'name': 'Restaurant Furniture', 'slug': 'restaurant'},
             {'name': 'Office Furniture', 'slug': 'office'},
             {'name': 'Outdoor Furniture', 'slug': 'outdoor'}
@@ -50,10 +49,6 @@ def seed_database():
             'home': [
                 'Sofas', 'Beds & Bedroom', 'Dining Sets',
                 'Coffee Tables', 'TV Consoles', 'Wardrobes'
-            ],
-            'hotel': [
-                'Hotel Bedrooms', 'Lobby & Lounge',
-                'Restaurant & Bar Seating', 'Conference'
             ],
             'restaurant': [
                 'Dining Tables', 'Dining Chairs',

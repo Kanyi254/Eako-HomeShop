@@ -53,6 +53,11 @@ except ImportError:
     pass
 
 try:
+    from app.api.admin import promotions
+except ImportError:
+    pass
+
+try:
     from app.api.admin import settings
 except ImportError:
     pass
