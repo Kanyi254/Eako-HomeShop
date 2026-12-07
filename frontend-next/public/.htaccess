@@ -1,0 +1,20 @@
+# Apache configuration for the Eako Homes static Next.js export.
+# Copy the contents of `out/` (including this file) to your A2 Hosting document root.
+
+DirectoryIndex index.html
+Options -MultiViews
+
+# Serve the Next-generated 404 page for unknown paths.
+ErrorDocument 404 /404.html
+
+# Long cache for hashed static assets.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+AddDefaultCharset UTF-8
