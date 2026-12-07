@@ -1,8 +1,6 @@
 import './globals.css'
 import Providers from './providers'
-import Header from '@/components/layout/Header'
-import Footer from '@/components/layout/Footer'
-import WhatsAppFloat from '@/components/whatsapp/WhatsAppFloat'
+import AppShell from '@/components/layout/AppShell'
 import { BRAND } from '@/lib/constants'
 
 export const metadata = {
@@ -35,12 +33,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Providers>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-            <WhatsAppFloat />
-          </div>
+          <AppShell>{children}</AppShell>
         </Providers>
       </body>
     </html>
